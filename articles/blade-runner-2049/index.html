@@ -1,1 +1,641 @@
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="theme-color" content="#eae1d0">
+      <meta name="description" content="Một bài phân tích điện ảnh từ THE CINEMA ARCHIVE.">
+      <title>Kiến trúc của sự cô độc — THE CINEMA ARCHIVE</title>
 
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+      <style>
+        :root {
+          --paper: #eae1d0;
+          --paper-light: #f4eee2;
+          --paper-deep: #d8cbb6;
+          --ink: #211e1a;
+          --muted: #766d61;
+          --red: #963a2d;
+          --orange: #c65b22;
+          --rule: rgba(33, 30, 26, .72);
+          --soft-rule: rgba(33, 30, 26, .24);
+          --display: "Cormorant Garamond", Georgia, serif;
+          --body: "Libre Baskerville", Georgia, serif;
+          --sans: "IBM Plex Sans", Arial, sans-serif;
+          --mono: "IBM Plex Mono", monospace;
+          --gutter: clamp(18px, 5vw, 76px);
+          --content-width: 1440px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+          background: var(--paper);
+          color: var(--ink);
+          font-family: var(--sans);
+          -webkit-font-smoothing: antialiased;
+          overflow-x: hidden;
+        }
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: 20;
+          pointer-events: none;
+          opacity: .10;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        button { font: inherit; color: inherit; }
+        .container { width: 100%; max-width: var(--content-width); margin: auto; padding-inline: var(--gutter); }
+        .mono { font-family: var(--mono); font-size: 9px; line-height: 1.6; letter-spacing: .055em; text-transform: uppercase; }
+        .muted { color: var(--muted); }
+        .red { color: var(--red); }
+        .rule { border: 0; border-top: 1px solid var(--rule); }
+        .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--red); }
+        .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+        .text-link {
+          display: inline-flex; align-items: center; gap: 10px; width: fit-content;
+          padding-bottom: 4px; border-bottom: 1px solid currentColor;
+          color: var(--red); font-size: 10px; font-weight: 700;
+          letter-spacing: .06em; text-transform: uppercase; transition: gap .2s;
+        }
+        .text-link:hover { gap: 16px; }
+
+        /* Publication masthead */
+        .issue-bar { border-bottom: 1px solid var(--rule); }
+        .issue-bar-inner {
+          min-height: 32px; display: grid; grid-template-columns: 1fr 1fr 1fr;
+          align-items: center;
+        }
+        .issue-bar-inner span { font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+        .issue-bar-inner span:nth-child(2) { text-align: center; }
+        .issue-bar-inner span:last-child { text-align: right; }
+
+        .masthead { padding-block: 17px 13px; }
+        .masthead-inner {
+          display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .wordmark {
+          font: 600 clamp(25px, 3vw, 39px)/.82 var(--display);
+          letter-spacing: -.055em; text-transform: uppercase;
+        }
+        .wordmark span { color: var(--red); font-family: var(--sans); font-weight: 400; }
+        .masthead-note {
+          max-width: 250px; text-align: right;
+          font: italic 12px/1.5 var(--body);
+        }
+
+        .article-nav { border-block: 1px solid var(--rule); }
+        .article-nav-inner {
+          min-height: 43px; display: flex; align-items: center;
+          justify-content: space-between; gap: 15px;
+        }
+        .back-link, .nav-index {
+          font: 9px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+        }
+        .back-link { display: inline-flex; align-items: center; gap: 9px; }
+        .back-link:hover { color: var(--red); }
+        .nav-index { color: var(--muted); }
+
+        /* Article opening */
+        .article-head { padding-top: clamp(30px, 5vw, 70px); }
+        .article-head-top {
+          display: flex; justify-content: space-between; align-items: center;
+          gap: 20px; margin-bottom: 22px;
+        }
+        .category-label {
+          display: inline-block; padding: 6px 9px;
+          background: var(--red); color: var(--paper-light);
+        }
+        .article-title {
+          max-width: 1120px; margin: 0 auto;
+          text-align: center; font: italic 500 clamp(58px, 10vw, 142px)/.76 var(--display);
+          letter-spacing: -.055em;
+        }
+        .article-title span { display: block; }
+        .article-subtitle {
+          max-width: 660px; margin: 25px auto 0; text-align: center;
+          font: italic clamp(14px, 1.45vw, 18px)/1.65 var(--body);
+        }
+        .film-meta {
+          display: flex; flex-wrap: wrap; justify-content: center;
+          gap: 9px 22px; margin: 24px auto 30px;
+          color: var(--muted); text-align: center;
+        }
+        .film-meta span { font: 9px var(--mono); letter-spacing: .045em; text-transform: uppercase; }
+        .film-meta span + span::before { content: "/"; margin-right: 22px; color: var(--red); }
+
+        /* Hero image */
+        .hero-figure { margin: 0; }
+        .hero-image {
+          position: relative; aspect-ratio: 2.08 / 1; overflow: hidden;
+          background: var(--paper-deep);
+        }
+        .hero-image img { object-position: center 46%; }
+        .hero-image::after {
+          content: "THE CINEMA ARCHIVE  /  FIG. 001";
+          position: absolute; right: 13px; bottom: 12px;
+          color: white; font: 8px var(--mono); letter-spacing: .08em;
+          text-shadow: 0 1px 5px #000;
+        }
+        figcaption {
+          display: flex; justify-content: space-between; gap: 15px;
+          padding-top: 8px; color: var(--muted);
+          font: 8px/1.5 var(--mono); letter-spacing: .035em;
+        }
+
+        /* Intro + metadata rail */
+        .intro-grid {
+          display: grid; grid-template-columns: minmax(0, 1fr) 230px;
+          gap: clamp(30px, 7vw, 105px);
+          padding-block: clamp(34px, 6vw, 78px);
+          border-bottom: 1px solid var(--rule);
+        }
+        .intro-copy { max-width: 790px; }
+        .intro-kicker { margin-bottom: 15px; }
+        .intro-copy h2 {
+          max-width: 740px; margin-bottom: 20px;
+          font: italic 500 clamp(34px, 5vw, 62px)/.92 var(--display);
+          letter-spacing: -.035em;
+        }
+        .intro-copy p {
+          max-width: 720px; font: 13px/2 var(--body);
+        }
+        .intro-copy p + p { margin-top: 14px; }
+        .article-aside { border-left: 1px solid var(--soft-rule); padding-left: 20px; }
+        .aside-block + .aside-block { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--soft-rule); }
+        .aside-label { margin-bottom: 8px; color: var(--red); }
+        .aside-value { font: 11px/1.65 var(--sans); }
+        .aside-value a { text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Long-form editorial body */
+        .reading-layout {
+          display: grid; grid-template-columns: minmax(0, 1fr) 190px;
+          gap: clamp(35px, 7vw, 105px);
+          padding-top: clamp(42px, 6vw, 82px);
+        }
+        .article-body { min-width: 0; }
+        .chapter { margin-bottom: clamp(45px, 7vw, 90px); }
+        .chapter-heading { margin-bottom: 22px; }
+        .chapter-number { margin-bottom: 8px; color: var(--red); }
+        .chapter-heading h2 {
+          font: italic 500 clamp(37px, 5vw, 62px)/.9 var(--display);
+          letter-spacing: -.035em;
+        }
+        .chapter p {
+          max-width: 700px; margin-bottom: 17px;
+          font: 13px/2.05 var(--body);
+        }
+        .chapter p strong { font-weight: 700; }
+        .chapter .lead {
+          font-size: 15px; line-height: 1.9;
+        }
+        .dropcap::first-letter {
+          float: left; padding: 7px 9px 0 0;
+          color: var(--red); font: 600 65px/.72 var(--display);
+        }
+        .inline-figure { margin: 30px 0 32px; }
+        .inline-image { aspect-ratio: 1.72 / 1; overflow: hidden; background: var(--paper-deep); }
+        .inline-image img { object-position: center; }
+        .inline-figure figcaption { border-bottom: 1px solid var(--soft-rule); padding-bottom: 9px; }
+        .pullquote {
+          margin: 36px 0; padding: 15px 0 15px 22px;
+          border-left: 3px solid var(--red);
+          color: var(--red); font: italic 500 clamp(28px, 4vw, 43px)/.98 var(--display);
+        }
+        .chapter-note {
+          margin: 28px 0; padding: 17px 19px;
+          border-block: 1px solid var(--soft-rule);
+          background: rgba(244, 238, 226, .45);
+        }
+        .chapter-note .mono { display: block; margin-bottom: 8px; color: var(--red); }
+        .chapter-note p { margin: 0; font: italic 11px/1.8 var(--body); }
+
+        /* Sticky reading index */
+        .reading-aside { align-self: start; position: sticky; top: 25px; }
+        .reading-aside h3 {
+          padding-bottom: 10px; margin-bottom: 11px; border-bottom: 1px solid var(--rule);
+          font: 600 19px var(--display); text-transform: uppercase;
+        }
+        .contents-list { list-style: none; }
+        .contents-list li { border-bottom: 1px solid var(--soft-rule); }
+        .contents-list a {
+          display: block; padding: 9px 0; color: var(--muted);
+          font: 9px/1.5 var(--mono); text-transform: uppercase;
+          transition: color .2s;
+        }
+        .contents-list a:hover { color: var(--red); }
+        .reading-aside .aside-note {
+          margin-top: 24px; font: italic 11px/1.7 var(--body);
+        }
+
+        /* End matter */
+        .end-matter {
+          display: grid; grid-template-columns: 1fr 1fr;
+          gap: 35px; padding-block: 30px;
+          border-top: 1px solid var(--rule);
+        }
+        .end-matter h2 {
+          margin-bottom: 13px; color: var(--red);
+          font: 600 25px var(--display); text-transform: uppercase;
+        }
+        .reference-list { list-style: none; counter-reset: refs; }
+        .reference-list li {
+          counter-increment: refs; display: grid;
+          grid-template-columns: 25px 1fr; gap: 8px;
+          padding: 8px 0; border-bottom: 1px solid var(--soft-rule);
+          font: 10px/1.65 var(--sans);
+        }
+        .reference-list li::before {
+          content: "0" counter(refs); color: var(--red); font: 9px var(--mono);
+        }
+        .reference-list a { text-decoration: underline; text-underline-offset: 3px; }
+        .author-note {
+          padding: 18px 20px; background: var(--paper-deep);
+          font: italic 12px/1.85 var(--body);
+        }
+        .author-note .mono { display: block; margin-bottom: 10px; color: var(--red); font-style: normal; }
+
+        /* Related essays */
+        .related { padding-block: 28px 45px; border-top: 1px solid var(--rule); }
+        .section-top {
+          display: flex; justify-content: space-between; align-items: baseline;
+          gap: 15px; margin-bottom: 17px;
+        }
+        .section-top h2 { color: var(--red); font: 600 27px var(--display); text-transform: uppercase; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .related-card { min-width: 0; }
+        .related-image { aspect-ratio: 1.45 / 1; overflow: hidden; background: var(--paper-deep); }
+        .related-card h3 { margin-top: 10px; font: italic 600 24px/.95 var(--display); }
+        .related-card p { margin-top: 6px; color: var(--muted); font: 8px var(--mono); text-transform: uppercase; }
+
+        /* Footer */
+        .footer { border-top: 1px solid var(--rule); padding-block: 11px 17px; }
+        .footer-inner {
+          display: flex; align-items: center; justify-content: space-between;
+          gap: 15px; flex-wrap: wrap;
+        }
+        .footer-brand { font: 700 14px var(--display); letter-spacing: .04em; text-transform: uppercase; }
+        .footer .mono { color: var(--muted); font-size: 8px; }
+
+        @media (max-width: 850px) {
+          :root { --gutter: 28px; }
+          .intro-grid { grid-template-columns: minmax(0, 1fr) 180px; gap: 30px; }
+          .reading-layout { grid-template-columns: minmax(0, 1fr) 150px; gap: 28px; }
+          .hero-image { aspect-ratio: 1.7 / 1; }
+        }
+
+        @media (max-width: 640px) {
+          :root { --gutter: 18px; }
+          .issue-bar-inner { min-height: 27px; }
+          .issue-bar-inner span { font-size: 7px; }
+          .issue-bar-inner span:nth-child(2) { display: none; }
+          .issue-bar-inner { grid-template-columns: 1fr 1fr; }
+          .masthead { padding-block: 14px 11px; }
+          .wordmark { font-size: 28px; }
+          .masthead-note { max-width: 145px; font-size: 9px; }
+          .article-nav-inner { min-height: 40px; }
+          .back-link, .nav-index { font-size: 7px; }
+          .article-head { padding-top: 31px; }
+          .article-head-top { margin-bottom: 20px; }
+          .article-title { font-size: clamp(55px, 15vw, 86px); line-height: .78; }
+          .article-subtitle { margin-top: 18px; font-size: 12px; }
+          .film-meta { gap: 7px 12px; margin-block: 18px 22px; }
+          .film-meta span { font-size: 7px; }
+          .film-meta span + span::before { margin-right: 12px; }
+          .hero-image { aspect-ratio: 1.08 / 1; }
+          figcaption { font-size: 7px; }
+          .intro-grid { grid-template-columns: 1fr; gap: 23px; padding-block: 34px; }
+          .intro-copy h2 { font-size: 42px; }
+          .intro-copy p { font-size: 11px; line-height: 1.95; }
+          .article-aside {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 14px 18px; border-left: 0; border-top: 1px solid var(--soft-rule);
+            padding: 15px 0 0;
+          }
+          .aside-block + .aside-block { margin: 0; padding: 0; border: 0; }
+          .aside-value { font-size: 10px; }
+          .reading-layout { display: block; padding-top: 37px; }
+          .reading-aside { display: none; }
+          .chapter { margin-bottom: 52px; }
+          .chapter-heading h2 { font-size: 43px; }
+          .chapter p { font-size: 11px; line-height: 2; }
+          .chapter .lead { font-size: 12px; }
+          .dropcap::first-letter { font-size: 57px; }
+          .inline-figure { margin-block: 23px; }
+          .inline-image { aspect-ratio: 1.18 / 1; }
+          .pullquote { margin-block: 27px; padding-left: 15px; font-size: 34px; }
+          .end-matter { grid-template-columns: 1fr; gap: 23px; padding-block: 24px; }
+          .related { padding-block: 23px 32px; }
+          .related-grid { grid-template-columns: 1fr 1fr; gap: 19px 12px; }
+          .related-card:last-child { display: none; }
+          .related-card h3 { font-size: 21px; }
+          .section-top h2 { font-size: 23px; }
+          .footer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+          .footer-brand { grid-column: 1 / -1; }
+          .footer .mono { font-size: 7px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after { transition-duration: .01ms !important; }
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="issue-bar">
+        <div class="container issue-bar-inner">
+          <span>EST. 2026</span>
+          <span>A PERSONAL CINEMA ARCHIVE</span>
+          <span>VOL. 001 / NO. 001</span>
+        </div>
+      </div>
+
+      <header class="masthead container">
+        <div class="masthead-inner">
+          <a class="wordmark" href="../../index.html">THE CINEMA<br>ARCHIVE <span>/</span></a>
+          <p class="masthead-note">Một ấn phẩm độc lập về điện ảnh,<br>hình ảnh và nghệ thuật kể chuyện.</p>
+        </div>
+      </header>
+
+      <nav class="article-nav" aria-label="Điều hướng bài viết">
+        <div class="container article-nav-inner">
+          <a class="back-link" href="../../index.html">← Trở về trang chủ</a>
+          <span class="nav-index">FILM CRITICISM / ESSAY 001</span>
+        </div>
+      </nav>
+
+      <main>
+        <article>
+          <header class="article-head container">
+            <div class="article-head-top">
+              <span class="category-label mono">Phê bình điện ảnh</span>
+              <span class="mono muted">NO. 001 &nbsp; / &nbsp; FEATURED ESSAY</span>
+            </div>
+
+            <h1 class="article-title">
+              <span>Kiến trúc</span>
+              <span>của sự cô độc</span>
+            </h1>
+
+            <p class="article-subtitle">
+              Không gian, ký ức và bản ngã trong thế giới hậu nhân loại của Blade Runner 2049.
+            </p>
+
+            <div class="film-meta">
+              <span>Blade Runner 2049</span>
+              <span>Denis Villeneuve</span>
+              <span>2017</span>
+              <span>12 phút đọc</span>
+            </div>
+
+            <figure class="hero-figure">
+              <!-- Thay URL ảnh mẫu bằng film still bạn có quyền sử dụng. -->
+              <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1800&q=88"
+                     alt="Khung hình điện ảnh mở đầu bài phân tích Blade Runner 2049">
+              </div>
+              <figcaption>
+                <span>FIG. 001 — THE ARCHITECTURE OF ISOLATION</span>
+                <span>OPENING FRAME</span>
+              </figcaption>
+            </figure>
+          </header>
+
+          <section class="container intro-grid" aria-labelledby="intro-title">
+            <div class="intro-copy">
+              <div class="intro-kicker mono red">An introduction / 00</div>
+              <h2 id="intro-title">Một thế giới rộng lớn, và những con người ngày càng nhỏ bé.</h2>
+              <p class="lead">
+                Trong Blade Runner 2049, sự cô độc không chỉ hiện diện trong tâm lý nhân vật.
+                Nó được xây dựng thành không gian, ánh sáng, khoảng cách và tỷ lệ của cả một thế giới.
+              </p>
+              <p>
+                Bài viết này tiếp cận bộ phim từ góc nhìn thiết kế hình ảnh và không gian điện ảnh:
+                cách kiến trúc định hình cảm giác, cách khung hình đặt con người vào mối quan hệ
+                với môi trường, và cách những khoảng trống trở thành một phần của câu chuyện.
+              </p>
+            </div>
+
+            <aside class="article-aside" aria-label="Thông tin bài viết">
+              <div class="aside-block">
+                <div class="aside-label mono">Bộ phim</div>
+                <div class="aside-value">Blade Runner 2049<br>2017 · Mỹ</div>
+              </div>
+              <div class="aside-block">
+                <div class="aside-label mono">Đạo diễn</div>
+                <div class="aside-value">Denis Villeneuve</div>
+              </div>
+              <div class="aside-block">
+                <div class="aside-label mono">Chủ đề</div>
+                <div class="aside-value">Production Design<br>Cinematography<br>Alienation</div>
+              </div>
+              <div class="aside-block">
+                <div class="aside-label mono">Ấn phẩm</div>
+                <div class="aside-value">Essay 001<br>Vol. 001 / 2026</div>
+              </div>
+            </aside>
+          </section>
+
+          <div class="container reading-layout">
+            <div class="article-body">
+
+              <section class="chapter" id="chapter-01">
+                <header class="chapter-heading">
+                  <div class="chapter-number mono">01 / SPACE & ISOLATION</div>
+                  <h2>Không gian và sự cô lập</h2>
+                </header>
+
+                <p class="dropcap">
+                  Có những bộ phim kể về sự cô độc bằng lời thoại. Blade Runner 2049 chọn một
+                  cách tiếp cận khác: để kiến trúc, đường chân trời và những khoảng trống nói thay
+                  nhân vật. K bước đi giữa những công trình khổng lồ, nhưng kích thước của thế giới
+                  dường như chỉ làm nổi bật hơn sự nhỏ bé của anh.
+                </p>
+                <p>
+                  Không gian trong phim không đơn thuần là phông nền cho hành động. Nó tạo ra
+                  khoảng cách giữa cá nhân và xã hội, giữa ký ức và hiện tại, giữa một cơ thể hữu
+                  hình và câu hỏi về bản chất tồn tại.
+                </p>
+
+                <figure class="inline-figure">
+                  <div class="inline-image">
+                    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1300&q=85"
+                         alt="Nghiên cứu không gian kiến trúc và cảm giác cô lập" loading="lazy">
+                  </div>
+                  <figcaption>
+                    <span>FIG. 002 — ARCHITECTURE AS EMOTIONAL SPACE</span>
+                    <span>VISUAL STUDY</span>
+                  </figcaption>
+                </figure>
+
+                <p>
+                  Khi nhân vật được đặt ở rìa khung hình hoặc bị bao quanh bởi những mảng kiến trúc
+                  áp đảo, bố cục tạo ra một quan hệ quyền lực thị giác. Con người không còn là trung
+                  tâm tuyệt đối của thế giới; họ chỉ là một thành phần nhỏ trong một hệ thống lớn hơn.
+                </p>
+
+                <blockquote class="pullquote">
+                  “Không gian không chỉ chứa đựng nhân vật. Nó phản chiếu trạng thái tồn tại của họ.”
+                </blockquote>
+              </section>
+
+              <section class="chapter" id="chapter-02">
+                <header class="chapter-heading">
+                  <div class="chapter-number mono">02 / LIGHT & ATMOSPHERE</div>
+                  <h2>Ánh sáng như một trạng thái tâm lý</h2>
+                </header>
+
+                <p class="dropcap">
+                  Ánh sáng trong một bộ phim có thể định hướng sự chú ý, xác lập thời gian và tạo
+                  ra chiều sâu. Nhưng trong một tác phẩm giàu tính tạo hình, ánh sáng còn có thể
+                  vận hành như một chất liệu tâm lý: nó quyết định khán giả cảm nhận không gian
+                  trước khi kịp lý giải không gian ấy.
+                </p>
+
+                <figure class="inline-figure">
+                  <div class="inline-image">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1300&q=85"
+                         alt="Nghiên cứu ánh sáng và màu sắc trong hình ảnh điện ảnh" loading="lazy">
+                  </div>
+                  <figcaption>
+                    <span>FIG. 003 — LIGHT, COLOR AND ATMOSPHERE</span>
+                    <span>VISUAL STUDY</span>
+                  </figcaption>
+                </figure>
+
+                <p>
+                  Những vùng sáng và tối có thể chia cắt chủ thể khỏi môi trường, tạo ra cảm giác
+                  bị quan sát hoặc bị mắc kẹt. Màu sắc cũng không chỉ mang chức năng trang trí:
+                  bảng màu có thể trở thành một hệ thống cảm xúc xuyên suốt tác phẩm.
+                </p>
+
+                <div class="chapter-note">
+                  <span class="mono">EDITOR'S NOTE / VISUAL ANALYSIS</span>
+                  <p>
+                    Khi thay hình minh họa bằng film still chính thức, hãy ghi rõ số hình, bối cảnh
+                    hoặc chi tiết thị giác đang được phân tích. Không sử dụng ảnh chỉ để lấp khoảng trống.
+                  </p>
+                </div>
+              </section>
+
+              <section class="chapter" id="chapter-03">
+                <header class="chapter-heading">
+                  <div class="chapter-number mono">03 / IDENTITY & MEMORY</div>
+                  <h2>Ký ức, bản ngã và câu hỏi về con người</h2>
+                </header>
+
+                <p class="dropcap">
+                  Nếu kiến trúc tạo ra thế giới bên ngoài, ký ức lại là một trong những cấu trúc
+                  định hình thế giới bên trong. Bộ phim đặt ra câu hỏi về điều gì khiến một trải
+                  nghiệm trở nên có ý nghĩa: nguồn gốc của ký ức, tính xác thực của nó, hay cảm xúc
+                  mà con người thực sự trải qua?
+                </p>
+                <p>
+                  Đây là nơi phân tích hình ảnh có thể gặp gỡ phân tích chủ đề. Một cận cảnh,
+                  một khoảng lặng hay một bố cục lặp lại có thể làm rõ cách bộ phim nhìn nhận
+                  danh tính và sự thuộc về.
+                </p>
+              </section>
+
+              <section class="chapter" id="chapter-04">
+                <header class="chapter-heading">
+                  <div class="chapter-number mono">04 / CONCLUSION</div>
+                  <h2>Những khoảng trống còn ở lại</h2>
+                </header>
+
+                <p>
+                  Giá trị của một thế giới điện ảnh được tạo dựng kỹ lưỡng không chỉ nằm ở việc
+                  nó trông như thế nào, mà còn ở những cảm giác nó để lại sau khi câu chuyện kết thúc.
+                  Với Blade Runner 2049, không gian, ánh sáng và ký ức có thể được đọc như những
+                  thành phần của cùng một cấu trúc: cấu trúc của sự cô độc.
+                </p>
+              </section>
+
+            </div>
+
+            <aside class="reading-aside">
+              <h3>Trong bài viết</h3>
+              <ol class="contents-list">
+                <li><a href="#chapter-01">01 / Không gian</a></li>
+                <li><a href="#chapter-02">02 / Ánh sáng</a></li>
+                <li><a href="#chapter-03">03 / Ký ức</a></li>
+                <li><a href="#chapter-04">04 / Kết luận</a></li>
+              </ol>
+              <p class="aside-note">
+                Một bài viết có thể được đọc như một hành trình thị giác. Hãy để hình ảnh,
+                chú thích và đoạn văn tạo nên nhịp điệu.
+              </p>
+            </aside>
+          </div>
+
+          <section class="container end-matter">
+            <div>
+              <h2>References & Sources</h2>
+              <ol class="reference-list">
+                <li><span>Nguồn tham khảo 01 — Thay bằng tên bài viết, tác giả, đơn vị xuất bản và liên kết gốc.</span></li>
+                <li><span>Nguồn tham khảo 02 — Thay bằng cuộc phỏng vấn, tư liệu hậu trường hoặc tài liệu nghiên cứu.</span></li>
+                <li><span>Nguồn tham khảo 03 — Thêm ngày truy cập nếu nguồn trực tuyến có thể thay đổi.</span></li>
+              </ol>
+            </div>
+            <div>
+              <h2>Editor's Note</h2>
+              <div class="author-note">
+                <span class="mono">PERSONAL OBSERVATION / 001</span>
+                Đây là nơi dành cho ghi chú cá nhân của người viết: một chi tiết hình ảnh,
+                một cảm giác sau khi xem phim, hoặc lý do bộ phim được lưu lại trong kho tư liệu.
+                Hãy phân biệt rõ quan sát cá nhân với thông tin được trích dẫn từ nguồn khác.
+              </div>
+            </div>
+          </section>
+
+          <section class="container related">
+            <div class="section-top">
+              <h2>/ Tiếp tục khám phá</h2>
+              <span class="mono muted">RELATED ESSAYS</span>
+            </div>
+            <div class="related-grid">
+              <a class="related-card" href="#">
+                <div class="related-image">
+                  <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80"
+                       alt="Máy quay phim và nghệ thuật làm phim" loading="lazy">
+                </div>
+                <h3>Ánh sáng như một nhân vật</h3>
+                <p>Filmmaking / Essay 002</p>
+              </a>
+              <a class="related-card" href="#">
+                <div class="related-image">
+                  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80"
+                       alt="Nghiên cứu hình ảnh điện ảnh" loading="lazy">
+                </div>
+                <h3>Những thành phố trong điện ảnh</h3>
+                <p>Film Criticism / Essay 003</p>
+              </a>
+              <a class="related-card" href="#">
+                <div class="related-image">
+                  <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800&q=80"
+                       alt="Không gian và ánh sáng" loading="lazy">
+                </div>
+                <h3>Ngôn ngữ của khoảng lặng</h3>
+                <p>Film Criticism / Essay 004</p>
+              </a>
+            </div>
+          </section>
+        </article>
+      </main>
+
+      <footer class="footer container">
+        <div class="footer-inner">
+          <a class="footer-brand" href="../../index.html">THE CINEMA ARCHIVE</a>
+          <span class="mono">EST. 2026</span>
+          <span class="mono">FILM ESSAYS · FILMMAKING · AUTHORS & DIRECTORS</span>
+        </div>
+      </footer>
+    </body>
+    </html>
