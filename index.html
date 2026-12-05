@@ -1,1 +1,1170 @@
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="theme-color" content="#eae7df">
+      <title>THE CINEMA ARCHIVE — A Personal Cinema Archive</title>
+      <meta name="description" content="An independent personal cinema archive exploring film criticism, visual storytelling and the art of filmmaking.">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+      <style>
+        :root {
+          --paper: #eae7df;
+          --paper-dark: #ded9ce;
+          --ink: #191919;
+          --muted: #77746d;
+          --red: #a83d2d;
+          --line: rgba(25,25,25,.35);
+          --line-light: rgba(25,25,25,.17);
+          --serif: "Instrument Serif", Georgia, serif;
+          --sans: "DM Sans", Arial, sans-serif;
+          --mono: "DM Mono", monospace;
+          --page-width: 1440px;
+          --page-padding: 4.2%;
+        }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+
+        body {
+          background: var(--paper);
+          color: var(--ink);
+          font-family: var(--sans);
+          overflow-x: hidden;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: 20;
+          opacity: .15;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+        .container {
+          width: 100%;
+          max-width: var(--page-width);
+          margin: auto;
+          padding-left: var(--page-padding);
+          padding-right: var(--page-padding);
+        }
+
+        .mono {
+          font-family: var(--mono);
+          font-size: 10px;
+          letter-spacing: .04em;
+          text-transform: uppercase;
+        }
+
+        .red { color: var(--red); }
+        .serif { font-family: var(--serif); font-weight: 400; }
+
+        .section-label {
+          font-family: var(--mono);
+          font-size: 11px;
+          letter-spacing: .04em;
+          text-transform: uppercase;
+          color: var(--red);
+        }
+
+        .section-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 12px;
+          margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+          font-family: var(--serif);
+          font-size: 29px;
+          font-weight: 400;
+        }
+
+        .text-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          font-family: var(--mono);
+          font-size: 10px;
+          color: var(--red);
+          text-transform: uppercase;
+          border-bottom: 1px solid var(--red);
+          padding-bottom: 5px;
+          transition: gap .25s;
+        }
+
+        .text-link:hover { gap: 16px; }
+
+        /* TOP BAR */
+        .topbar { border-bottom: 1px solid var(--line); }
+
+        .topbar-inner {
+          min-height: 34px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+        }
+
+        .topbar span {
+          font-family: var(--mono);
+          font-size: 9px;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+
+        .topbar-center { text-align: center; }
+
+        /* MASTHEAD */
+        .masthead { padding-top: 27px; padding-bottom: 25px; }
+
+        .masthead-grid {
+          display: grid;
+          grid-template-columns: 1.2fr .85fr .75fr;
+          align-items: center;
+          gap: 35px;
+          min-height: 145px;
+        }
+
+        .brand { position: relative; display: inline-block; width: fit-content; }
+
+        .brand h1 {
+          font-family: var(--serif);
+          font-weight: 400;
+          font-size: clamp(62px, 8.1vw, 112px);
+          line-height: .69;
+          letter-spacing: -.055em;
+          text-transform: uppercase;
+        }
+
+        .brand h1 span { display: block; }
+
+        .brand-mark {
+          position: absolute;
+          color: var(--red);
+          font-family: var(--sans);
+          font-size: 95px;
+          font-weight: 300;
+          right: -35px;
+          top: 1px;
+          transform: rotate(10deg);
+        }
+
+        .masthead-description {
+          max-width: 290px;
+          font-family: var(--serif);
+          font-style: italic;
+          font-size: clamp(17px, 1.6vw, 22px);
+          line-height: 1.3;
+        }
+
+        .masthead-image {
+          height: 130px;
+          position: relative;
+          overflow: hidden;
+          border: 1px solid var(--ink);
+        }
+
+        .masthead-image img { filter: grayscale(1) contrast(1.15); }
+
+        .masthead-image::after {
+          content: "ARCHIVE / 001";
+          position: absolute;
+          bottom: 7px;
+          left: 8px;
+          color: white;
+          font-family: var(--mono);
+          font-size: 9px;
+        }
+
+        /* NAVIGATION */
+        .navigation {
+          border-top: 1px solid var(--ink);
+          border-bottom: 1px solid var(--ink);
+          position: relative;
+          z-index: 30;
+        }
+
+        .nav-inner {
+          min-height: 51px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 15px;
+        }
+
+        .nav-links { display: flex; align-items: center; flex: 1; }
+
+        .nav-links a {
+          display: flex;
+          align-items: center;
+          gap: 19px;
+          padding: 0 30px;
+          min-height: 50px;
+          border-right: 1px solid var(--line);
+          font-size: 12px;
+          font-weight: 700;
+          text-transform: uppercase;
+          transition: color .2s;
+        }
+
+        .nav-links a:first-child { padding-left: 0; }
+        .nav-links a:last-child { border: none; }
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-number { font-family: var(--mono); color: var(--red); font-size: 11px; }
+
+        .nav-tools { display: flex; align-items: center; gap: 15px; }
+
+        .search-button, .menu-button {
+          border: 0;
+          background: none;
+          cursor: pointer;
+          font-size: 22px;
+          padding: 5px;
+        }
+
+        .menu-button { display: none; }
+
+        /* SEARCH */
+        .search-panel {
+          display: none;
+          padding: 18px 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .search-panel.active { display: block; }
+
+        .search-panel input {
+          width: 100%;
+          border: 0;
+          border-bottom: 1px solid var(--ink);
+          background: transparent;
+          outline: none;
+          padding: 12px 0;
+          font-family: var(--serif);
+          font-size: 25px;
+          color: var(--ink);
+        }
+
+        /* FEATURED ESSAY */
+        .featured { padding-top: 22px; padding-bottom: 27px; }
+
+        .featured-grid {
+          display: grid;
+          grid-template-columns: 1.48fr .9fr .48fr;
+          gap: 22px;
+          align-items: stretch;
+          min-height: 370px;
+        }
+
+        .featured-image {
+          min-height: 350px;
+          overflow: hidden;
+          background: var(--paper-dark);
+        }
+
+        .featured-image img { transition: transform .7s; }
+        .featured-image:hover img { transform: scale(1.035); }
+
+        .featured-content {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 18px 0;
+        }
+
+        .article-label {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-family: var(--mono);
+          font-size: 10px;
+          text-transform: uppercase;
+          margin-bottom: 23px;
+        }
+
+        .article-label span:first-child {
+          background: var(--red);
+          color: white;
+          padding: 6px 9px;
+        }
+
+        .featured-content h2 {
+          font-family: var(--serif);
+          font-size: clamp(42px, 5.1vw, 72px);
+          line-height: .91;
+          font-weight: 400;
+          font-style: italic;
+          letter-spacing: -.025em;
+          margin-bottom: 18px;
+        }
+
+        .film-name {
+          font-family: var(--mono);
+          font-size: 11px;
+          margin-bottom: 14px;
+          letter-spacing: .04em;
+        }
+
+        .featured-content p {
+          font-family: var(--serif);
+          font-size: 17px;
+          line-height: 1.45;
+          color: #45423d;
+          max-width: 420px;
+          margin-bottom: 22px;
+        }
+
+        .featured-side {
+          min-height: 350px;
+          overflow: hidden;
+          position: relative;
+          background: var(--paper-dark);
+        }
+
+        .featured-side img { filter: grayscale(1); }
+
+        .featured-side::after {
+          content: "FIG. 001";
+          position: absolute;
+          bottom: 10px;
+          left: 10px;
+          color: white;
+          font-family: var(--mono);
+          font-size: 10px;
+        }
+
+        /* RECENT ESSAYS */
+        .recent {
+          padding-top: 25px;
+          padding-bottom: 28px;
+          border-top: 1px solid var(--line);
+        }
+
+        .recent-grid {
+          display: grid;
+          grid-template-columns: .95fr 1.12fr .78fr;
+          gap: 28px;
+        }
+
+        .essay-list { display: flex; flex-direction: column; }
+
+        .essay-item {
+          display: grid;
+          grid-template-columns: 105px 1fr;
+          align-items: center;
+          gap: 15px;
+          padding: 11px 0;
+          border-bottom: 1px solid var(--line);
+          transition: opacity .2s;
+        }
+
+        .essay-item:hover { opacity: .7; }
+
+        .essay-thumb {
+          height: 76px;
+          overflow: hidden;
+          background: var(--paper-dark);
+        }
+
+        .essay-thumb img { filter: grayscale(.5); }
+
+        .essay-item h3 {
+          font-family: var(--serif);
+          font-size: 21px;
+          line-height: 1.02;
+          font-weight: 400;
+          font-style: italic;
+          margin-bottom: 9px;
+        }
+
+        .essay-item .mono { color: var(--muted); font-size: 8px; }
+
+        .recent-feature {
+          height: 100%;
+          min-height: 330px;
+          overflow: hidden;
+          background: var(--paper-dark);
+          position: relative;
+        }
+
+        .recent-feature img { transition: transform .7s; }
+        .recent-feature:hover img { transform: scale(1.035); }
+
+        .recent-feature-caption {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          padding: 30px 15px 12px;
+          color: white;
+          background: linear-gradient(transparent,rgba(0,0,0,.7));
+          font-family: var(--mono);
+          font-size: 9px;
+        }
+
+        .archive-feature {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 15px 0 15px 3px;
+        }
+
+        .archive-number {
+          font-family: var(--mono);
+          font-size: 10px;
+          display: flex;
+          justify-content: space-between;
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 12px;
+          margin-bottom: 20px;
+        }
+
+        .archive-feature h3 {
+          font-family: var(--serif);
+          font-size: clamp(35px, 4vw, 55px);
+          font-weight: 400;
+          font-style: italic;
+          line-height: .93;
+          margin-bottom: 13px;
+        }
+
+        .archive-feature p {
+          font-family: var(--serif);
+          font-size: 16px;
+          line-height: 1.4;
+          color: #55514b;
+          margin-top: 18px;
+          border-top: 1px solid var(--line-light);
+          padding-top: 15px;
+        }
+
+        .archive-feature .text-link { margin-top: 20px; align-self: flex-start; }
+
+        /* FILM ARCHIVE */
+        .film-archive { padding: 30px 0; border-top: 1px solid var(--line); }
+
+        .film-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 18px;
+        }
+
+        .film-card { min-width: 0; }
+
+        .film-poster {
+          aspect-ratio: 2 / 2.65;
+          overflow: hidden;
+          background: var(--paper-dark);
+          margin-bottom: 11px;
+          position: relative;
+        }
+
+        .film-poster img { transition: transform .6s; }
+        .film-card:hover img { transform: scale(1.04); }
+
+        .film-id {
+          position: absolute;
+          top: 8px;
+          left: 8px;
+          background: var(--paper);
+          padding: 5px 7px;
+          font-family: var(--mono);
+          font-size: 9px;
+        }
+
+        .film-card h3 {
+          font-family: var(--serif);
+          font-size: 20px;
+          font-weight: 400;
+          line-height: 1.05;
+        }
+
+        .film-card p {
+          margin-top: 6px;
+          color: var(--muted);
+          font-family: var(--mono);
+          font-size: 9px;
+          text-transform: uppercase;
+        }
+
+        /* FILMSTRIP */
+        .filmstrip {
+          margin-top: 10px;
+          background: var(--ink);
+          color: var(--paper);
+          padding: 19px 0;
+          overflow: hidden;
+        }
+
+        .filmstrip-inner {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+
+        .strip-frame {
+          aspect-ratio: 16 / 7;
+          position: relative;
+          overflow: hidden;
+          border: 7px solid #302e29;
+          border-top-width: 12px;
+          border-bottom-width: 12px;
+        }
+
+        .strip-frame img { filter: grayscale(.8); opacity: .85; }
+
+        .strip-frame::after {
+          content: "35MM / ARCHIVE";
+          position: absolute;
+          bottom: 5px;
+          right: 7px;
+          color: white;
+          font-family: var(--mono);
+          font-size: 8px;
+        }
+
+        /* EDITORIAL STATEMENT */
+        .statement {
+          margin-top: 22px;
+          margin-bottom: 25px;
+          background: var(--red);
+          color: var(--paper);
+          padding: 35px 5%;
+          display: flex;
+          justify-content: space-between;
+          align-items: end;
+          gap: 25px;
+        }
+
+        .statement blockquote {
+          max-width: 700px;
+          font-family: var(--serif);
+          font-size: clamp(28px, 4vw, 49px);
+          font-style: italic;
+          line-height: 1.08;
+        }
+
+        .statement .text-link {
+          color: var(--paper);
+          border-color: var(--paper);
+          white-space: nowrap;
+        }
+
+        /* FOOTER */
+        .footer { border-top: 1px solid var(--ink); padding: 17px 0 22px; }
+
+        .footer-inner {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          flex-wrap: wrap;
+        }
+
+        .footer-brand { font-family: var(--serif); font-size: 21px; }
+
+        .footer-meta {
+          font-family: var(--mono);
+          font-size: 9px;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+          :root { --page-padding: 3.2%; }
+
+          .masthead-grid {
+            grid-template-columns: 1.1fr 1fr;
+            gap: 25px;
+          }
+
+          .masthead-image { display: none; }
+          .brand h1 { font-size: clamp(66px, 10vw, 100px); }
+
+          .nav-links a {
+            padding: 0 13px;
+            gap: 9px;
+            font-size: 10px;
+          }
+
+          .featured-grid {
+            grid-template-columns: 1.15fr 1fr;
+            gap: 18px;
+          }
+
+          .featured-image { min-height: 310px; }
+          .featured-side { display: none; }
+          .featured-content h2 { font-size: clamp(44px, 6.5vw, 65px); }
+
+          .recent-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+          }
+
+          .recent-feature { grid-column: 2; grid-row: 1; }
+
+          .archive-feature {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+          }
+
+          .archive-number { grid-column: 1 / -1; }
+          .archive-feature p { margin-top: 0; }
+          .film-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+          :root { --page-padding: 5%; }
+
+          .topbar-inner { min-height: 29px; }
+          .topbar span { font-size: 7px; }
+          .topbar-center { display: none; }
+
+          .masthead { padding-top: 27px; padding-bottom: 20px; }
+
+          .masthead-grid {
+            grid-template-columns: 1fr;
+            gap: 19px;
+            min-height: auto;
+          }
+
+          .brand h1 { font-size: clamp(65px, 17vw, 100px); }
+
+          .brand-mark {
+            font-size: 65px;
+            right: -23px;
+          }
+
+          .masthead-description {
+            max-width: 280px;
+            font-size: 18px;
+            margin-left: 3px;
+          }
+
+          .navigation {
+            position: sticky;
+            top: 0;
+            background: rgba(234,231,223,.96);
+            backdrop-filter: blur(12px);
+          }
+
+          .nav-inner { min-height: 48px; }
+          .menu-button { display: block; font-size: 21px; }
+
+          .nav-links {
+            display: none;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            background: var(--paper);
+            border-bottom: 1px solid var(--ink);
+            padding: 8px var(--page-padding) 15px;
+          }
+
+          .nav-links.active { display: flex; }
+
+          .nav-links a {
+            width: 100%;
+            min-height: 47px;
+            border-right: 0;
+            border-bottom: 1px solid var(--line-light);
+            padding: 0;
+            font-size: 12px;
+          }
+
+          .nav-links a:last-child { border: none; }
+          .nav-tools { margin-left: auto; }
+
+          .featured { padding-top: 14px; }
+
+          .featured-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+          }
+
+          .featured-image { min-height: 0; aspect-ratio: 4 / 3; }
+
+          .featured-content { padding: 5px 2px 15px; }
+          .article-label { margin-bottom: 15px; }
+
+          .featured-content h2 {
+            font-size: clamp(48px, 13vw, 68px);
+            max-width: 480px;
+          }
+
+          .featured-content p { font-size: 17px; max-width: 100%; }
+
+          .recent { padding-top: 21px; }
+          .section-heading h2 { font-size: 25px; }
+
+          .recent-grid { display: flex; flex-direction: column; gap: 23px; }
+
+          .essay-item {
+            grid-template-columns: 95px 1fr;
+            gap: 13px;
+          }
+
+          .essay-thumb { height: 75px; }
+          .essay-item h3 { font-size: 20px; }
+
+          .recent-feature { min-height: 0; aspect-ratio: 4 / 3; }
+
+          .archive-feature {
+            display: flex;
+            padding: 20px 0 5px;
+            border-top: 1px solid var(--line);
+          }
+
+          .archive-feature h3 { font-size: 49px; }
+          .archive-feature p { font-size: 17px; }
+
+          .film-archive { padding-top: 23px; }
+
+          .film-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px 13px;
+          }
+
+          .film-card h3 { font-size: 19px; }
+          .film-poster { margin-bottom: 9px; }
+
+          .filmstrip-inner {
+            grid-template-columns: repeat(3, 220px);
+            overflow-x: auto;
+            padding-bottom: 5px;
+          }
+
+          .statement {
+            margin-top: 18px;
+            padding: 28px 6%;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .statement blockquote { font-size: 33px; }
+
+          .footer-inner {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 380px) {
+          .brand h1 { font-size: 61px; }
+          .featured-content h2 { font-size: 46px; }
+          .essay-item { grid-template-columns: 83px 1fr; }
+          .essay-item h3 { font-size: 18px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after {
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <span>EST. 2026</span>
+          <span class="topbar-center">A Personal Cinema Archive</span>
+          <span>VOL. 001 — 2026</span>
+        </div>
+      </div>
+
+      <header class="masthead container">
+        <div class="masthead-grid">
+          <a href="index.html" class="brand" aria-label="The Cinema Archive home">
+            <h1>
+              <span>THE</span>
+              <span>CINEMA</span>
+              <span>ARCHIVE</span>
+            </h1>
+            <span class="brand-mark">/</span>
+          </a>
+
+          <p class="masthead-description">
+            Kho lưu trữ điện ảnh cá nhân về những bộ phim,
+            những con người và nghệ thuật phía sau màn ảnh.
+          </p>
+
+          <div class="masthead-image">
+            <img
+              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=85"
+              alt="Analog cinema film archive"
+            >
+          </div>
+        </div>
+      </header>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+          <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+
+          <div class="nav-links" id="navLinks">
+            <a href="#film-criticism"><span class="nav-number">01</span>Phê bình điện ảnh</a>
+            <a href="#filmmaking"><span class="nav-number">02</span>Nghệ thuật làm phim</a>
+            <a href="#directors"><span class="nav-number">03</span>Tác giả và đạo diễn</a>
+          </div>
+
+          <div class="nav-tools">
+            <button class="search-button" id="searchButton" aria-label="Search">⌕</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="search-panel" id="searchPanel">
+        <div class="container">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Tìm kiếm bài viết, bộ phim, đạo diễn..."
+            aria-label="Search archive"
+          >
+          <div id="searchResults" class="mono"></div>
+        </div>
+      </div>
+
+      <main>
+
+        <section class="featured container" id="film-criticism">
+          <div class="featured-grid">
+
+            <a href="#recent" class="featured-image">
+              <img
+                src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1500&q=90"
+                alt="Cinematic landscape and atmosphere"
+              >
+            </a>
+
+            <article class="featured-content">
+              <div class="article-label">
+                <span>Featured Essay</span>
+                <span>NO. 001</span>
+              </div>
+
+              <h2>Kiến trúc<br>của sự cô độc</h2>
+              <div class="film-name">BLADE RUNNER 2049 / 2017</div>
+
+              <p>
+                Một phân tích về cách điện ảnh kiến tạo không gian,
+                bản ngã và cảm giác tồn tại trong một thế giới hậu nhân loại.
+              </p>
+
+              <a href="#recent" class="text-link">Đọc bài viết <span>→</span></a>
+            </article>
+
+            <div class="featured-side">
+              <img
+                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=85"
+                alt="Cinematic visual study"
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="recent container" id="recent">
+          <div class="recent-grid">
+
+            <div class="essay-list-column">
+              <div class="section-heading">
+                <h2><span class="red">/</span> Bài viết mới</h2>
+                <span class="mono">INDEX 001–003</span>
+              </div>
+
+              <div class="essay-list">
+
+                <a href="#film-criticism" class="essay-item" data-search="sức mạnh tĩnh lặng điện ảnh">
+                  <div class="essay-thumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400&q=80"
+                      alt="Cinematic architecture"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3>Sức mạnh của sự tĩnh lặng trong điện ảnh</h3>
+                    <span class="mono">PHÊ BÌNH · 12 PHÚT</span>
+                  </div>
+                </a>
+
+                <a href="#filmmaking" class="essay-item" data-search="ánh sáng như một nhân vật cinematography">
+                  <div class="essay-thumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80"
+                      alt="Cinema camera"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3>Ánh sáng như một nhân vật</h3>
+                    <span class="mono">FILMMAKING · 15 PHÚT</span>
+                  </div>
+                </a>
+
+                <a href="#directors" class="essay-item" data-search="wong kar wai những mảnh ký ức">
+                  <div class="essay-thumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&q=80"
+                      alt="Film visual research"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3>Wong Kar-wai: Những mảnh ký ức rời rạc</h3>
+                    <span class="mono">ĐẠO DIỄN · 18 PHÚT</span>
+                  </div>
+                </a>
+
+              </div>
+
+              <a href="#archive" class="text-link" style="margin-top:17px">Xem tất cả bài viết →</a>
+            </div>
+
+            <a href="#archive" class="recent-feature">
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000&q=90"
+                alt="Editorial visual study"
+                loading="lazy"
+              >
+              <div class="recent-feature-caption">VISUAL STUDY / FIG. 002 — CINEMA & MEMORY</div>
+            </a>
+
+            <article class="archive-feature">
+              <div class="archive-number">
+                <span class="red">FROM THE ARCHIVE</span>
+                <span>NO. 027</span>
+              </div>
+
+              <h3>In the Mood<br>for Love</h3>
+              <div class="mono">2000 / WONG KAR-WAI</div>
+
+              <p>
+                Vẻ nổi cô đơn, những khao khát bị kìm nén
+                và vẻ đẹp của những điều không bao giờ trọn vẹn.
+              </p>
+
+              <a href="#archive" class="text-link">Khám phá phim →</a>
+            </article>
+
+          </div>
+        </section>
+
+        <section class="film-archive container" id="archive">
+          <div class="section-heading">
+            <h2><span class="red">/</span> Film Archive</h2>
+            <a href="#archive" class="text-link">Explore index →</a>
+          </div>
+
+          <div class="film-grid">
+
+            <a href="#film-criticism" class="film-card">
+              <div class="film-poster">
+                <span class="film-id">001</span>
+                <img
+                  src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=700&q=85"
+                  alt="Cinema film archive one"
+                  loading="lazy"
+                >
+              </div>
+              <h3>Blade Runner 2049</h3>
+              <p>2017 / Denis Villeneuve</p>
+            </a>
+
+            <a href="#film-criticism" class="film-card">
+              <div class="film-poster">
+                <span class="film-id">002</span>
+                <img
+                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=85"
+                  alt="Cinema film archive two"
+                  loading="lazy"
+                >
+              </div>
+              <h3>In the Mood for Love</h3>
+              <p>2000 / Wong Kar-wai</p>
+            </a>
+
+            <a href="#film-criticism" class="film-card">
+              <div class="film-poster">
+                <span class="film-id">003</span>
+                <img
+                  src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=85"
+                  alt="Cinema film archive three"
+                  loading="lazy"
+                >
+              </div>
+              <h3>Her</h3>
+              <p>2013 / Spike Jonze</p>
+            </a>
+
+            <a href="#film-criticism" class="film-card">
+              <div class="film-poster">
+                <span class="film-id">004</span>
+                <img
+                  src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700&q=85"
+                  alt="Cinema film archive four"
+                  loading="lazy"
+                >
+              </div>
+              <h3>The Grand Budapest Hotel</h3>
+              <p>2014 / Wes Anderson</p>
+            </a>
+
+          </div>
+        </section>
+
+        <section class="container" id="filmmaking">
+          <div class="section-heading">
+            <h2><span class="red">/</span> The Art of Filmmaking</h2>
+            <span class="mono">LIGHT · SPACE · IMAGE</span>
+          </div>
+        </section>
+
+        <section class="container" id="directors">
+          <div class="section-heading">
+            <h2><span class="red">/</span> Authors & Directors</h2>
+            <span class="mono">THE AUTEUR COLLECTION</span>
+          </div>
+        </section>
+
+        <section class="filmstrip">
+          <div class="container">
+            <div class="filmstrip-inner">
+
+              <div class="strip-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700&q=80"
+                  alt="Film archive image"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="strip-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80"
+                  alt="Film archive image"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="strip-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=80"
+                  alt="Film archive image"
+                  loading="lazy"
+                >
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="container">
+          <div class="statement">
+            <blockquote>
+              "Điện ảnh, với tôi, là một cách để lưu giữ
+              những cảm xúc đã từng chạm đến mình."
+            </blockquote>
+
+            <a href="#archive" class="text-link">Về kho lưu trữ →</a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer container">
+        <div class="footer-inner">
+          <div class="footer-brand">THE CINEMA ARCHIVE</div>
+          <div class="footer-meta">EST. 2026 · PERSONAL FILM JOURNAL</div>
+          <div class="footer-meta">FILM ESSAYS · FILMMAKING · DIRECTORS</div>
+        </div>
+      </footer>
+
+      <script>
+        /* MOBILE NAVIGATION */
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("active");
+          menuButton.setAttribute("aria-expanded", isOpen);
+          menuButton.innerHTML = isOpen ? "✕" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.innerHTML = "☰";
+          });
+        });
+
+        /* SEARCH */
+        const searchButton = document.getElementById("searchButton");
+        const searchPanel = document.getElementById("searchPanel");
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+
+        searchButton.addEventListener("click", () => {
+          searchPanel.classList.toggle("active");
+
+          if (searchPanel.classList.contains("active")) {
+            searchInput.focus();
+          } else {
+            searchInput.value = "";
+            searchResults.innerHTML = "";
+          }
+        });
+
+        searchInput.addEventListener("input", () => {
+          const query = searchInput.value.toLowerCase().trim();
+          const articles = document.querySelectorAll("[data-search]");
+
+          articles.forEach(article => {
+            const text = article.dataset.search.toLowerCase();
+            article.style.display =
+              !query || text.includes(query) ? "" : "none";
+          });
+
+          const count = [...articles].filter(article =>
+            article.style.display !== "none"
+          ).length;
+
+          searchResults.textContent = query
+            ? `${count} bài viết phù hợp`
+            : "";
+        });
+      </script>
+
+    </body>
+    </html>
