@@ -1,4 +1,3 @@
-
 ---
 title: "Kiến trúc của sự cô độc"
 subtitle: "Phân tích không gian, bản ngã và cảm giác tồn tại trong Blade Runner 2049."
