@@ -1,1 +1,168 @@
 
+---
+layout: default
+---
+
+<article class="article-page">
+
+  <!-- ARTICLE HEADER -->
+  <header class="article-header">
+    <div class="article-header-inner">
+
+      <div class="article-kicker">
+        {% if page.category %}
+          <span>{{ page.category }}</span>
+        {% endif %}
+
+        {% if page.issue %}
+          <span>/ {{ page.issue }}</span>
+        {% endif %}
+
+        {% if page.reading_time %}
+          <span>/ {{ page.reading_time }} MIN READ</span>
+        {% endif %}
+      </div>
+
+      <h1 class="article-title">
+        {{ page.title }}
+      </h1>
+
+      {% if page.subtitle %}
+      <p class="article-subtitle">
+        {{ page.subtitle }}
+      </p>
+      {% endif %}
+
+      <div class="article-meta">
+
+        {% if page.author %}
+          <span>BY {{ page.author }}</span>
+        {% endif %}
+
+        {% if page.date %}
+          <span>{{ page.date | date: "%d.%m.%Y" }}</span>
+        {% endif %}
+
+        {% if page.film_title %}
+          <span>{{ page.film_title }}</span>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ARTICLE COVER -->
+  {% if page.image %}
+  <figure class="article-cover">
+
+    <img
+      src="{{ page.image | relative_url }}"
+      alt="{{ page.image_alt | default: page.title | escape }}"
+      loading="eager"
+    >
+
+    {% if page.image_caption %}
+    <figcaption>
+      {{ page.image_caption }}
+    </figcaption>
+    {% endif %}
+
+  </figure>
+  {% endif %}
+
+
+  <!-- FILM INFORMATION -->
+  {% if page.film_title or page.film_year or page.director or page.country %}
+
+  <section class="film-information"
+           aria-label="Thông tin phim">
+
+    {% if page.film_title %}
+    <div class="film-information-item">
+      <span class="film-information-label">Film</span>
+      <span class="film-information-value">
+        {{ page.film_title }}
+      </span>
+    </div>
+    {% endif %}
+
+    {% if page.film_year %}
+    <div class="film-information-item">
+      <span class="film-information-label">Year</span>
+      <span class="film-information-value">
+        {{ page.film_year }}
+      </span>
+    </div>
+    {% endif %}
+
+    {% if page.director %}
+    <div class="film-information-item">
+      <span class="film-information-label">Director</span>
+      <span class="film-information-value">
+        {{ page.director }}
+      </span>
+    </div>
+    {% endif %}
+
+    {% if page.country %}
+    <div class="film-information-item">
+      <span class="film-information-label">Country</span>
+      <span class="film-information-value">
+        {{ page.country }}
+      </span>
+    </div>
+    {% endif %}
+
+  </section>
+
+  {% endif %}
+
+
+  <!-- ARTICLE CONTENT -->
+  <div class="article-body">
+    {{ content }}
+  </div>
+
+
+  <!-- REFERENCES -->
+  {% if page.references and page.references.size > 0 %}
+
+  <section class="article-references">
+
+    <h2>Tài liệu tham khảo</h2>
+
+    <ol>
+      {% for reference in page.references %}
+
+      <li>
+
+        {% if reference.url %}
+          <a href="{{ reference.url }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            {{ reference.title | default: reference.url }}
+          </a>
+        {% else %}
+          {{ reference.title }}
+        {% endif %}
+
+        {% if reference.author %}
+          — {{ reference.author }}
+        {% endif %}
+
+        {% if reference.note %}
+          <p>{{ reference.note }}</p>
+        {% endif %}
+
+      </li>
+
+      {% endfor %}
+    </ol>
+
+  </section>
+
+  {% endif %}
+
+</article>
