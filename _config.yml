@@ -1,1 +1,31 @@
 
+title: "THE CINEMA ARCHIVE"
+description: "A personal cinema archive exploring film criticism, visual storytelling and the art of filmmaking."
+
+url: "https://qmarchive.github.io"
+baseurl: "/the-cinema-archive"
+
+lang: "vi"
+timezone: "Asia/Ho_Chi_Minh"
+
+markdown: kramdown
+highlighter: rouge
+
+permalink: pretty
+
+collections:
+  essays:
+    output: true
+    permalink: /articles/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "essays"
+    values:
+      layout: "article"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
