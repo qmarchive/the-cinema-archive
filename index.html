@@ -1,0 +1,373 @@
+---
+layout: home
+title: THE CINEMA ARCHIVE
+description: "THE CINEMA ARCHIVE — Kho lưu trữ điện ảnh cá nhân về phê bình phim, nghệ thuật làm phim và các tác giả, đạo diễn."
+lang: vi
+---
+
+<!-- ISSUE BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>EST. 2026</span>
+    <span>A PERSONAL CINEMA ARCHIVE</span>
+    <span>VOL. 001</span>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead container">
+  <div class="masthead-grid">
+
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="THE CINEMA ARCHIVE - Trang chủ">
+      <h1>
+        <span>THE</span>
+        <span>CINEMA</span>
+        <span>ARCHIVE</span>
+      </h1>
+      <span class="brand-slash">/</span>
+    </a>
+
+    <p class="masthead-description">
+      Kho lưu trữ điện ảnh cá nhân về những bộ phim,
+      những con người và nghệ thuật phía sau màn ảnh.
+    </p>
+
+    <div class="masthead-visual" aria-label="Analog film archive visual">
+      <div class="masthead-sun"></div>
+      <div class="masthead-frame">
+        <img
+          src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=85"
+          alt="Analog cinema film frame"
+        >
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- PRIMARY NAVIGATION -->
+<nav class="navigation" aria-label="Điều hướng chính">
+  <div class="container nav-inner">
+
+    <button class="menu-button" id="menuButton" aria-label="Mở menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#film-criticism">
+        <span class="nav-number">01</span>
+        <span>Phê bình điện ảnh</span>
+      </a>
+
+      <a href="#filmmaking">
+        <span class="nav-number">02</span>
+        <span>Nghệ thuật làm phim</span>
+      </a>
+
+      <a href="#directors">
+        <span class="nav-number">03</span>
+        <span>Tác giả và đạo diễn</span>
+      </a>
+    </div>
+
+    <div class="nav-tools">
+      <button class="search-button" id="searchButton" aria-label="Tìm kiếm">
+        ⌕
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<section class="search-panel" id="searchPanel" aria-label="Tìm kiếm kho lưu trữ">
+  <div class="container">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Tìm phim, bài viết, đạo diễn..."
+      aria-label="Tìm kiếm"
+    >
+    <div class="search-results mono" id="searchResults" aria-live="polite"></div>
+  </div>
+</section>
+
+<main>
+
+  <!-- FEATURED ESSAY -->
+  <section class="featured container" id="film-criticism">
+    <div class="featured-grid">
+
+      <a href="#recent" class="featured-image" aria-label="Đọc bài phân tích nổi bật">
+        <img
+          src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1500&q=90"
+          alt="Khung cảnh điện ảnh với nhân vật cô độc trong không gian rộng"
+        >
+      </a>
+
+      <article class="featured-content">
+        <div class="article-label">
+          <span class="tag">Bài phân tích nổi bật</span>
+          <span>/</span>
+          <span>NO. 001</span>
+        </div>
+
+        <h2>Kiến trúc<br>của sự cô độc</h2>
+
+        <div class="film-name">BLADE RUNNER 2049 &nbsp; (2017)</div>
+
+        <p>
+          Một phân tích về cách bộ phim của Denis Villeneuve kiến tạo
+          không gian, bản ngã và cảm giác tồn tại trong một thế giới hậu nhân loại.
+        </p>
+
+        <a href="#recent" class="text-link">
+          Đọc bài viết <span class="arrow">→</span>
+        </a>
+      </article>
+
+      <div class="featured-detail">
+        <img
+          src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85"
+          alt="Chi tiết hình ảnh nghiên cứu thị giác điện ảnh"
+        >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECENT ARTICLES -->
+  <section class="recent container" id="recent">
+    <div class="recent-grid">
+
+      <!-- ARTICLE LIST -->
+      <div class="recent-list-column">
+        <div class="section-heading">
+          <h2>/ Bài viết mới</h2>
+          <span class="mono">INDEX 001–003</span>
+        </div>
+
+        <div class="essay-list">
+
+          <a href="#film-criticism" class="essay-item" data-search="sức mạnh của sự tĩnh lặng trong điện ảnh phê bình điện ảnh">
+            <div class="essay-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=450&q=85"
+                alt="Không gian kiến trúc tĩnh lặng"
+                loading="lazy"
+              >
+            </div>
+            <div>
+              <h3>Sức mạnh của sự tĩnh lặng trong điện ảnh</h3>
+              <span class="mono">PHÊ BÌNH ĐIỆN ẢNH · 12 PHÚT</span>
+            </div>
+          </a>
+
+          <a href="#filmmaking" class="essay-item" data-search="ánh sáng như một nhân vật nghệ thuật làm phim cinematography">
+            <div class="essay-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=450&q=85"
+                alt="Máy quay trong trường quay"
+                loading="lazy"
+              >
+            </div>
+            <div>
+              <h3>Ánh sáng như một nhân vật</h3>
+              <span class="mono">NGHỆ THUẬT LÀM PHIM · 15 PHÚT</span>
+            </div>
+          </a>
+
+          <a href="#directors" class="essay-item" data-search="wong kar wai những mảnh ký ức rời rạc tác giả đạo diễn">
+            <div class="essay-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=450&q=85"
+                alt="Nghiên cứu hình ảnh và bóng đổ"
+                loading="lazy"
+              >
+            </div>
+            <div>
+              <h3>Wong Kar-wai: Những mảnh ký ức rời rạc</h3>
+              <span class="mono">TÁC GIẢ VÀ ĐẠO DIỄN · 18 PHÚT</span>
+            </div>
+          </a>
+
+        </div>
+
+        <a href="#archive" class="text-link all-articles">
+          Xem tất cả bài viết <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- CENTRAL VISUAL -->
+      <a href="#archive" class="recent-feature" aria-label="Khám phá visual essay">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1100&q=90"
+          alt="Chân dung mang sắc thái điện ảnh và ánh sáng đỏ"
+          loading="lazy"
+        >
+        <div class="recent-feature-caption">
+          VISUAL STUDY / FIG. 002 — CINEMA & MEMORY
+        </div>
+      </a>
+
+      <!-- FROM THE ARCHIVE -->
+      <article class="archive-feature">
+        <div class="archive-number">
+          <span class="archive-tag">Từ kho lưu trữ</span>
+          <span>NO. 027</span>
+        </div>
+
+        <h3>In the Mood<br>for Love</h3>
+
+        <div class="archive-film-meta">2000 &nbsp;/&nbsp; WONG KAR-WAI</div>
+
+        <p>
+          Vẻ nổi cô đơn, những khao khát bị kìm nén và vẻ đẹp
+          của những điều không bao giờ trọn vẹn.
+        </p>
+
+        <a href="#archive" class="archive-open" aria-label="Mở hồ sơ phim">↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FILM ARCHIVE INDEX -->
+  <section class="film-index container" id="archive">
+    <div class="section-heading">
+      <h2>/ Film Archive</h2>
+      <span class="mono">SELECTED FILMS · 001—004</span>
+    </div>
+
+    <div class="film-grid">
+
+      <a href="#film-criticism" class="film-card">
+        <div class="film-poster">
+          <span class="film-id">001</span>
+          <img
+            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=700&q=85"
+            alt="Hình ảnh lưu trữ phim số 001"
+            loading="lazy"
+          >
+        </div>
+        <h3>Blade Runner 2049</h3>
+        <p>2017 / Denis Villeneuve</p>
+      </a>
+
+      <a href="#film-criticism" class="film-card">
+        <div class="film-poster">
+          <span class="film-id">002</span>
+          <img
+            src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=85"
+            alt="Hình ảnh lưu trữ phim số 002"
+            loading="lazy"
+          >
+        </div>
+        <h3>In the Mood for Love</h3>
+        <p>2000 / Wong Kar-wai</p>
+      </a>
+
+      <a href="#film-criticism" class="film-card">
+        <div class="film-poster">
+          <span class="film-id">003</span>
+          <img
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=85"
+            alt="Hình ảnh lưu trữ phim số 003"
+            loading="lazy"
+          >
+        </div>
+        <h3>Her</h3>
+        <p>2013 / Spike Jonze</p>
+      </a>
+
+      <a href="#film-criticism" class="film-card">
+        <div class="film-poster">
+          <span class="film-id">004</span>
+          <img
+            src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700&q=85"
+            alt="Hình ảnh lưu trữ phim số 004"
+            loading="lazy"
+          >
+        </div>
+        <h3>The Grand Budapest Hotel</h3>
+        <p>2014 / Wes Anderson</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CATEGORY SIGNPOSTS -->
+  <section class="section-signposts container" aria-label="Khám phá các chuyên mục">
+
+    <a href="#filmmaking" class="signpost" id="filmmaking">
+      <h2>Nghệ thuật làm phim</h2>
+      <span class="mono">02 / EXPLORE →</span>
+    </a>
+
+    <a href="#directors" class="signpost" id="directors">
+      <h2>Tác giả và đạo diễn</h2>
+      <span class="mono">03 / EXPLORE →</span>
+    </a>
+
+  </section>
+
+  <!-- FILMSTRIP + EDITORIAL QUOTE -->
+  <section class="closing-grid container">
+
+    <div class="filmstrip">
+      <div class="filmstrip-head">
+        <span>12 &nbsp;&nbsp; KODAK 400TMY</span>
+        <span>35 MM / CONTACT SHEET</span>
+      </div>
+
+      <div class="filmstrip-frames">
+        <div class="strip-frame">
+          <img
+            src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=80"
+            alt="Khung hình lưu trữ thứ nhất"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="strip-frame">
+          <img
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500&q=80"
+            alt="Khung hình lưu trữ thứ hai"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="strip-frame">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=80"
+            alt="Khung hình lưu trữ thứ ba"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-panel">
+      <blockquote>
+        “Điện ảnh, với tôi, là một cách để lưu giữ
+        những cảm xúc đã từng chạm đến mình.”
+      </blockquote>
+
+      <div class="quote-bottom">
+        <span class="mono">A PERSONAL NOTE / 001</span>
+        <a href="#archive">Về kho lưu trữ <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer container">
+  <div class="footer-inner">
+    <div class="footer-brand">THE CINEMA ARCHIVE</div>
+    <div class="footer-meta">EST. 2026</div>
+    <div class="footer-meta">FILM ESSAYS · FILMMAKING · AUTHORS & DIRECTORS</div>
+  </div>
+</footer>
