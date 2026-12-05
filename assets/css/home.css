@@ -1,1 +1,223 @@
+1153
+1154
+1155
+1156
+1157
+1158
+1159
+1160
+1161
+1162
+1163
+1164
+1165
+1166
+1167
+1168
+1169
+1170
+1171
+1172
+1173
+1174
+1175
+1176
+1177
+1178
+1179
+1180
+1181
+1182
+1183
+1184
+1185
+1186
+1187
+1188
+1189
+1190
+1191
+1192
+1193
+1194
+1195
+1196
+1197
+1198
+1199
+1200
+1201
+1202
+1203
+1204
+1205
+1206
+1207
+1208
+1209
+1210
+1211
+1212
+1213
+1214
+1215
+1216
+1217
+1218
+1219
+1220
+1221
+1222
+1223
+1224
+1225
+1226
+1227
+1228
+1229
+1230
+1231
+1232
+1233
+1234
+1235
+1236
+1237
+1238
+1239
+1240
+1241
+1242
+1243
+1244
+1245
+1246
+1247
+1248
+1249
+1250
+1251
+1252
+1253
+1254
+1255
+1256
+1257
+1258
+1259
+1260
+1261
+1262
+1263
+1264
 
+          .archive-feature p {
+            grid-column: 2;
+            grid-row: 2 / span 2;
+            align-self: center;
+            font-size: 10px;
+          }
+
+          .archive-feature .archive-open {
+            grid-column: 2;
+            grid-row: 4;
+          }
+
+          .film-index {
+            padding-top: 15px;
+            padding-bottom: 17px;
+          }
+
+          .film-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 12px;
+          }
+
+          .film-card h3 {
+            font-size: 20px;
+          }
+
+          .section-signposts {
+            grid-template-columns: 1fr;
+            gap: 0;
+          }
+
+          .signpost h2 {
+            font-size: 22px;
+          }
+
+          .closing-grid {
+            grid-template-columns: 1fr;
+            gap: 9px;
+            margin-bottom: 12px;
+          }
+
+          .filmstrip {
+            min-height: 0;
+            padding: 10px;
+          }
+
+          .quote-panel {
+            min-height: 145px;
+            padding: 22px;
+          }
+
+          .quote-panel blockquote {
+            font-size: 31px;
+          }
+
+          .footer-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 8px 12px;
+          }
+
+          .footer-brand {
+            grid-column: 1 / -1;
+          }
+
+          .footer-meta {
+            font-size: 7px;
+          }
+        }
+
+        @media (max-width: 370px) {
+          :root {
+            --gutter: 14px;
+          }
+
+          .brand h1 {
+            font-size: 62px;
+          }
+
+          .featured-content h2 {
+            font-size: 46px;
+          }
+
+          .essay-item {
+            grid-template-columns: 82px 1fr;
+          }
+
+          .essay-item h3 {
+            font-size: 18px;
+          }
+
+          .archive-feature p {
+            font-size: 9px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+
+          *,
+          *::before,
+          *::after {
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
+          }
+        }
+      
